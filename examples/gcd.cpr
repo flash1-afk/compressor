@@ -1,0 +1,21 @@
+// Greatest common divisor, then the least common multiple built from it.
+[gcd(p, q)] {
+    t
+    (@ q != 0) {
+        t = q
+        q = p % q
+        p = t
+    }
+    (> p)
+}
+
+[lcm(p, q)] {
+    (> p / [gcd(p, q)] * q)
+}
+
+[main()] {
+    (! [gcd(48, 18)])
+    (! [gcd(17, 5)])
+    (! [lcm(4, 6)])
+    (> 0)
+}

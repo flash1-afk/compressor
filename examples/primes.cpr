@@ -1,0 +1,29 @@
+// A sieve over a byte array: 1 marks a prime, 0 marks a multiple.
+[sieve(mark:b[], n)] {
+    j
+    (# i 0 n) {
+        mark[i] = 1
+    }
+    mark[0] = 0
+    mark[1] = 0
+    (# i 2 n) {
+        (? mark[i] != 0) {
+            j = i * i
+            (@ j < n) {
+                mark[j] = 0
+                j = j + i
+            }
+        }
+    }
+}
+
+[main()] {
+    mark:b[30]
+    [sieve(mark, 30)]
+    (# i 0 30) {
+        (? mark[i] != 0) {
+            (! i)
+        }
+    }
+    (> 0)
+}

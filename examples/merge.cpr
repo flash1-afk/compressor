@@ -1,0 +1,56 @@
+[merge(a[], L[], R[], l, m, r)] {
+    n1 n2 i j k
+    n1 = m - l + 1
+    n2 = r - m
+    (# i 0 n1) {
+        L[i] = a[l + i]
+    }
+    (# j 0 n2) {
+        R[j] = a[m + 1 + j]
+    }
+    i = 0
+    j = 0
+    k = l
+    (@ i < n1 & j < n2) {
+        (? L[i] <= R[j]) {
+            a[k] = L[i]
+            (+ i)
+        } {
+            a[k] = R[j]
+            (+ j)
+        }
+        (+ k)
+    }
+    (@ i < n1) {
+        a[k] = L[i]
+        (+ i)
+        (+ k)
+    }
+    (@ j < n2) {
+        a[k] = R[j]
+        (+ j)
+        (+ k)
+    }
+}
+
+[msort(a[], L[], R[], l, r)] {
+    m
+    (? l < r) {
+        m = l + (r - l) / 2
+        [msort(a, L, R, l, m)]
+        [msort(a, L, R, m + 1, r)]
+        [merge(a, L, R, l, m, r)]
+    }
+}
+
+[main()] {
+    a[6]
+    L[6]
+    R[6]
+    a = [5 2 4 6 1 3]
+    [msort(a, L, R, 0, 5)]
+    (# i 0 6) {
+        (! a[i])
+    }
+    (> 0)
+}
