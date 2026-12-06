@@ -6,3 +6,7 @@ compressor-run
 *.pdb
 *.ll
 *.o
+
+# Local editor/preview settings
+.claude/
+__pycache__/
