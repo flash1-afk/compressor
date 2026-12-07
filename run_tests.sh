@@ -34,7 +34,7 @@ strip_cr() {
     tr -d '\015' < "$1" > "$2"
 }
 
-CASES="abs fact gcd insertion merge primes short widths"
+CASES="abs fact gcd insertion max merge primes short widths"
 pass=0
 fail=0
 

@@ -33,6 +33,8 @@ static int seal(int token) {
                         }
                     }
 
+"AHF"               { /* a filler word: skipped like a space, never an error */ }
+
 "(#"                { return seal(TFOR); }
 "(@"                { return seal(TWHILE); }
 "(?"                { return seal(TIF); }
@@ -40,6 +42,9 @@ static int seal(int token) {
 "(-"                { return seal(TDEC); }
 "(>"                { return seal(TRET); }
 "(!"                { return seal(TPRINT); }
+
+"#"                 { return TFOR_BARE; }   /* # i 0 n { }  : for, no brackets */
+"?"                 { return TIF_BARE; }    /* ? c { } { }  : if, no brackets  */
 
 "->"                { return ARROW; }
 "<="                { return LE; }

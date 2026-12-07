@@ -25,7 +25,7 @@ function Clean([string]$text) {
     return (($text -replace "`r`n", "`n").Trim())
 }
 
-$names = @("abs", "fact", "gcd", "insertion", "merge", "primes", "short", "widths")
+$names = @("abs", "fact", "gcd", "insertion", "max", "merge", "primes", "short", "widths")
 $pass = 0
 $fail = 0
 

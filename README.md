@@ -90,6 +90,8 @@ required.
 | `(? c) { } { }` | If, else |
 | `(@ c) { }` | While |
 | `(# i 0 n) { }` | Count `i` from 0 while `i < n` |
+| `# i 0 n { }` / `? c { } { }` | The same loop and if, written without brackets |
+| `AHF` | A filler word: skipped wherever it appears, never an error |
 | `(+ i)` / `(- i)` | Add one, take one |
 | `(> e)` / `(>)` | Return a value, return with no result |
 | `(! e)` | Print as decimal, then a newline |
@@ -105,10 +107,10 @@ src/parser.y   Bison grammar, builds the   src/run.c     phase 1 main
                program in memory           src/codegen.c phase 2 LLVM IR writer
 src/ast.[ch]   nodes                       src/main.c    phase 2 main
 src/sem.[ch]   semantic pass
-examples/      eight .cpr programs         tests/expected/  their output
+examples/      nine .cpr programs          tests/expected/  their output
 Makefile       Linux build                 run_tests.sh     the test suite
 build.ps1, test.ps1   Windows convenience only, not needed on Linux
 ```
 
-See `examples/` for absolute value, factorial, gcd and lcm, insertion sort,
+See `examples/` for absolute value, factorial, gcd and lcm, insertion sort, array maximum,
 merge sort, a prime sieve, short-circuit `&` and `|`, and the `b`/`h` widths.

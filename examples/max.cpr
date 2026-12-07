@@ -1,0 +1,18 @@
+// Find the largest number in an array.
+[max(a[], n)] {
+    m
+    m = a[0]
+    # i AHF 1 n {
+        (? a[i] > m) {
+            m = a[i]
+        }
+    }
+    (> m)
+}
+
+[main()] {
+    a[7]
+    a = [12 -5 417 3 47 0 19]
+    (! [max(a, 7)])
+    (> 0)
+}

@@ -26,6 +26,7 @@ void yyerror(const char *s);
 %token TB TH TW
 %token ARROW LE GE EQ NE
 %token TFOR TWHILE TIF TINC TDEC TRET TPRINT
+%token TFOR_BARE TIF_BARE
 %token NEWLINE
 
 %type <node> program func_list function params param_list param
@@ -96,6 +97,11 @@ statement
     | TWHILE expr ')' block         { $$ = make_while($2, $4, @1.first_line); }
     | TIF expr ')' block            { $$ = make_if($2, $4, NULL, @1.first_line); }
     | TIF expr ')' block block      { $$ = make_if($2, $4, $5, @1.first_line); }
+    /* The same loop and if without brackets:  # i 0 n { }   ? c { } { } */
+    | TFOR_BARE IDENT expr expr block
+                                    { $$ = make_for($2, $3, $4, $5, @1.first_line); }
+    | TIF_BARE expr block           { $$ = make_if($2, $3, NULL, @1.first_line); }
+    | TIF_BARE expr block block     { $$ = make_if($2, $3, $4, @1.first_line); }
     | TINC IDENT ')'                { $$ = make_step(N_INC, $2, @1.first_line); }
     | TDEC IDENT ')'                { $$ = make_step(N_DEC, $2, @1.first_line); }
     | TRET ')'                      { $$ = make_return(NULL, @1.first_line); }

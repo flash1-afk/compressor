@@ -38,7 +38,7 @@ clang merge.ll -o merge                      # (clang-15 on Ubuntu 22.04)
 bash run_tests.sh
 ```
 
-Expected last line: `16 passed, 0 failed` (24 if `lli` is installed).
+Expected last line: `18 passed, 0 failed` (27 if `lli` is installed).
 
 ## 5. Web interface (optional)
 
