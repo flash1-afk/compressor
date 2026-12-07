@@ -7,6 +7,4 @@ compressor-run
 *.ll
 *.o
 
-# Local editor/preview settings
-.claude/
 __pycache__/
